@@ -183,7 +183,7 @@ catalog:
   fuse.js: 7.5.0
   happy-dom: 20.11.1
   hast-util-to-jsx-runtime: 2.3.6
-  hono: 4.13.0
+  hono: 4.13.16
   html-entities: 2.6.0
   html-to-image: 1.11.13
   i18next: 26.3.6
