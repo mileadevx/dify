@@ -142,7 +142,7 @@ jobs:
 
   fork-build-validate:
     if: github.repository != 'langgenius/dify'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         include:
