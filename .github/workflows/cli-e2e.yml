@@ -60,7 +60,7 @@ jobs:
   # ════════════════════════════════════════════════════════════════════════════
   provision:
     name: 'Provision: mint token + DSL apps'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       token: ${{ steps.out.outputs.DIFY_E2E_TOKEN }}
@@ -114,7 +114,7 @@ jobs:
     name: 'Suite: framework + output + error-handling'
     if: ${{ inputs.suite_framework_output_error != 'false' }}
     needs: provision
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     defaults:
       run:
@@ -161,7 +161,7 @@ jobs:
     name: 'Suite: discovery'
     if: ${{ inputs.suite_discovery != 'false' }}
     needs: provision
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     defaults:
       run:
@@ -209,7 +209,7 @@ jobs:
     name: 'Suite: run / ${{ matrix.name }}'
     if: ${{ inputs.suite_run != 'false' }}
     needs: provision
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -286,7 +286,7 @@ jobs:
     name: 'Suite: auth (login / status / whoami)'
     if: ${{ inputs.suite_auth != 'false' }}
     needs: provision
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     defaults:
       run:
@@ -342,7 +342,7 @@ jobs:
       - suite-auth-safe
     # `needs` on a skipped job is treated as success — safe to proceed even if
     # some suites were disabled via toggle.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
     defaults:
       run:
